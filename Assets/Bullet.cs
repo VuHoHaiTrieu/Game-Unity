@@ -3,8 +3,7 @@
 public class Bullet : MonoBehaviour
 {
     public float flySpeed = 10f;
-
-    public GameObject explosionPrefab; // hiệu ứng nổ
+    public int damage = 1;
 
     void Update()
     {
@@ -15,14 +14,14 @@ public class Bullet : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            // 1. Spawn Explosion tại vị trí enemy
-            Instantiate(explosionPrefab, other.transform.position, Quaternion.identity);
+            EnemyHealth enemyHP = other.GetComponent<EnemyHealth>();
 
-            // 2. Destroy enemy
-            Destroy(other.gameObject);
+            if (enemyHP != null)
+            {
+                enemyHP.TakeDamage(damage);
+            }
 
-            // 3. Destroy bullet
-            Destroy(gameObject);
+            Destroy(gameObject); // chỉ destroy bullet
         }
     }
 }
