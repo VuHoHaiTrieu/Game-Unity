@@ -7,7 +7,23 @@ public class PlayerShooting : MonoBehaviour
     public Transform firePoint;
     public float shootingInterval = 0.3f;
 
+    [Header("Sound Settings")]
+    public AudioClip shootSound;          // 🔊 Sound bắn
+    private AudioSource audioSource;      // 🎵 AudioSource
+
     private float lastShootTime = 0f;
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
+
+        audioSource.playOnAwake = false;
+    }
 
     void Update()
     {
@@ -30,7 +46,13 @@ public class PlayerShooting : MonoBehaviour
             return;
         }
 
-        // Tạo bullet đúng vị trí FirePoint
+        // Tạo bullet
         Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+
+        // 🔊 Phát âm thanh bắn
+        if (shootSound != null)
+        {
+            audioSource.PlayOneShot(shootSound);
+        }
     }
 }

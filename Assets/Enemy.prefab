@@ -201,6 +201,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHP: 3
+  explosionPrefab: {fileID: 0}
+  deathSound: {fileID: 8300000, guid: fc7ece1cdf8c55f42bad830e5e3b6daf, type: 3}
 --- !u!114 &3686999363799620465
 MonoBehaviour:
   m_ObjectHideFlags: 0
